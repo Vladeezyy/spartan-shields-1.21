@@ -317,5 +317,12 @@ NeoForge 26.4.1.5-beta, Fabric Loader 0.20.1 + Fabric API 0.170.1, Forge Config 
 - Dev scene: the creative tab is selected with `showTab` (26.4 has two private methods with that signature).
 - **Verified** (26.4.1): client scene 22/22 on both loaders, on NeoForge also with Mekanism 10.8.0.89 (its shields and
   recipes are on); the screenshots look as on 26.3; release jar on a real NeoForge 26.4.1.5-beta server and a dedicated
-  Fabric server; dev server on Minecraft 26.4 (NeoForge 26.4.0.34-beta; Fabric API 0.169.4). Not run: Sodium, Iris and
-  the other compatibility mods, the stress scene, a Fabric production client.
+  Fabric server; dev server on Minecraft 26.4 (NeoForge 26.4.0.34-beta; Fabric API 0.169.4). Not run: a Fabric
+  production client.
+- **Compatibility** (26.4.1, `tools/compattest.sh`: Sodium, Iris, Lithium, FerriteCore, Jade): client scene 22/22 on both loaders.
+- **Stress scene** (26.4.1): 22/22 on both. Measured with other test runs on the machine: 400 tower shields + 64 frames
+  72-82 FPS on NeoForge, 67 on Fabric (vanilla shields 104-116 and 90-95); 60 husks 119-120 FPS. On Fabric 352 hits were
+  not blocked, all from 90 degrees or more from the view (the vanilla rule), none from the front.
+- The scene's counter on NeoForge: `LivingShieldBlockEvent.getBlocked()` is also true for a hit from the side or behind,
+  with a blocked damage of 0, so it showed "0 not blocked"; now it asks `getBlockedDamage() > 0` too: 288 blocked,
+  264 not, none of them from the front. The mod itself does not use this event.

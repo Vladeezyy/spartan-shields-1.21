@@ -22,6 +22,7 @@ public final class NeoForgeSceneHooks
 	@SubscribeEvent
 	public static void onBlock(LivingShieldBlockEvent ev)
 	{
-		StressScene.Counter.onBlock(ev.getEntity(), ev.getDamageSource(), ev.getBlocked());
+		// getBlocked() is also true for a hit from the side or behind, with no blocked damage
+		StressScene.Counter.onBlock(ev.getEntity(), ev.getDamageSource(), ev.getBlocked() && ev.getBlockedDamage() > 0.0F);
 	}
 }
