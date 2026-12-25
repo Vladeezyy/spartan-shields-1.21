@@ -304,3 +304,18 @@ NeoForge 26.3.0.95, Fabric Loader 0.19.5 + Fabric API 0.165.0, Forge Config API 
   real NeoForge 26.3.0.95 server and a dedicated Fabric server; scene and stress scene on a Fabric production client;
   compatibility runs with Sodium 0.9.3 beta, Iris 1.11.7, Lithium 0.26.2, FerriteCore 9.0.0, Jade 26.3, JEI 31.16: Fabric
   with the Complementary shaders, NeoForge without a shader pack. No stress scene with FPS numbers.
+
+## 26.4 (branch mc/26.4, 2026-12-25, 3.1.1.5+26.4.1)
+
+NeoForge 26.4.1.5-beta, Fabric Loader 0.20.1 + Fabric API 0.170.1, Forge Config API Port 26.4.4, Java 25, Fabric Loom 1.19. Mekanism has a 26.4.1 version again (10.8.0.89, an alpha), so its shields turn on with it. Ender IO and Botania have no 26.4 version: their shields stay off.
+
+- The blocking model property and the tower shield renderer are entries of client registries on both loaders, so the
+  access widener of the Fabric module is gone.
+- `BlocksAttacks.resolveBlockedDamage` returns an Optional, empty when nothing is blocked (dev scene).
+- Forge Config API Port: API v6, type `LOCAL` with the old file name `spartanshields-common.toml`; resource conditions take a
+  `HolderGetter.Provider`.
+- Dev scene: the creative tab is selected with `showTab` (26.4 has two private methods with that signature).
+- **Verified** (26.4.1): client scene 22/22 on both loaders, on NeoForge also with Mekanism 10.8.0.89 (its shields and
+  recipes are on); the screenshots look as on 26.3; release jar on a real NeoForge 26.4.1.5-beta server and a dedicated
+  Fabric server; dev server on Minecraft 26.4 (NeoForge 26.4.0.34-beta; Fabric API 0.169.4). Not run: Sodium, Iris and
+  the other compatibility mods, the stress scene, a Fabric production client.

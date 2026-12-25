@@ -2,18 +2,18 @@
 
 <img src="docs/images/logo.png" width="160" alt="Spartan Shields logo">
 
-# Spartan Shields — NeoForge & Fabric 26.3
+# Spartan Shields — NeoForge & Fabric 26.4
 
 **Raise your shield. Then hit them with it.**
 
-[![Minecraft 26.3](https://img.shields.io/badge/Minecraft-26.3-3c8527)](https://www.minecraft.net)
-[![NeoForge 26.3](https://img.shields.io/badge/NeoForge-26.3.0.95%2B-e0682b)](https://neoforged.net)
-[![Fabric 0.19](https://img.shields.io/badge/Fabric-0.19.5%2B-dbd0b4)](https://fabricmc.net)
+[![Minecraft 26.4](https://img.shields.io/badge/Minecraft-26.4-3c8527)](https://www.minecraft.net)
+[![NeoForge 26.4](https://img.shields.io/badge/NeoForge-26.4.0.34--beta%2B-e0682b)](https://neoforged.net)
+[![Fabric 0.20](https://img.shields.io/badge/Fabric-0.20.1%2B-dbd0b4)](https://fabricmc.net)
 [![License LGPL-3.0](https://img.shields.io/badge/license-LGPL--3.0-blue)](LICENSE)
 
 An unofficial port of **[Spartan Shields](https://www.curseforge.com/minecraft/mc-mods/spartan-shields)** 3.1.1
-by **ObliviousSpartan** from Minecraft 1.20.1 (Forge) to **NeoForge and Fabric 26.3**, with all of its content. This is the 26.3
-branch; 1.21.1 is on [`main`](../../tree/main), 1.21.11 on [`mc/1.21.11`](../../tree/mc/1.21.11), 26.1.2 on [`mc/26.1.2`](../../tree/mc/26.1.2), 26.2 on [`mc/26.2`](../../tree/mc/26.2).
+by **ObliviousSpartan** from Minecraft 1.20.1 (Forge) to **NeoForge and Fabric 26.4**, with all of its content. This is the 26.4
+branch; 1.21.1 is on [`main`](../../tree/main), 1.21.11 on [`mc/1.21.11`](../../tree/mc/1.21.11), 26.1.2 on [`mc/26.1.2`](../../tree/mc/26.1.2), 26.2 on [`mc/26.2`](../../tree/mc/26.2), 26.3 on [`mc/26.3`](../../tree/mc/26.3).
 
 </div>
 
@@ -68,21 +68,21 @@ The modded shields appear only when their material exists: a shield made of tin 
 Manasteel, Terrasteel and Elementium shields need **Botania**. Until then their recipe is off and the tooltip says what is
 missing. Shields of a mod that is not installed, and shields you disable in the config, are left out of the creative tab
 and JEI. Powered shields are charged like any other energy item (Mekanism, Ender IO, …) and keep their charge when
-upgraded. Mekanism, Ender IO and Botania have no 26.3 version, so on 26.3 their shields stay off; the
-powered shields take the energy of other tech mods (NeoForge energy, on Fabric Team Reborn Energy).
+upgraded. Ender IO and Botania have no 26.4 version, so on 26.4 their shields stay off; Mekanism has one (an alpha for
+26.4.1 on NeoForge). The powered shields take the energy of other tech mods (NeoForge energy, on Fabric Team Reborn Energy).
 
 ## 📦 Requirements
 
 **NeoForge**
 
-- **NeoForge 26.3.0.95** or newer for Minecraft **26.3**.
+- **NeoForge 26.4.0.34-beta** or newer for Minecraft **26.4**.
 
 No other mods needed.
 
 **Fabric**
 
-- **Fabric Loader 0.19.5** or newer for Minecraft **26.3**.
-- **[Fabric API](https://modrinth.com/mod/fabric-api)** and **[Forge Config API Port](https://modrinth.com/mod/forge-config-api-port)** 21.11.1 or newer (the settings).
+- **Fabric Loader 0.20.1** or newer for Minecraft **26.4**.
+- **[Fabric API](https://modrinth.com/mod/fabric-api)** and **[Forge Config API Port](https://modrinth.com/mod/forge-config-api-port)** 26.4.4 or newer (the settings).
 
 On Fabric the powered shields store **Team Reborn Energy** (the energy of Fabric tech mods, included in the jar).
 
@@ -112,15 +112,13 @@ The full list, with the reasons and what 1.21 changed, is in **[PORTLOG.md](PORT
 
 ## ✅ Tested
 
-- **Functional** (22 checks, on NeoForge 26.3.0.95 and Fabric Loader 0.19.5 with Fabric API 0.165.0): all recipes, Shield
+- **Functional** (22 checks, on NeoForge 26.4.1.5 beta and Fabric Loader 0.20.1 with Fabric API 0.170.1): all recipes, Shield
   Bash, the three enchantments, banners, energy, config; tower shields with banners and light layers look as on 1.21.1.
-- **Release jar** on a real NeoForge 26.3.0.95 server and a dedicated Fabric server; the scene on a Fabric production
-  client.
-- **Compatibility**: Sodium 0.9.3 beta, Iris 1.11.7, Lithium 0.26.2, FerriteCore 9.0.0, Jade 26.3, JEI 31.16.
-  On Fabric with the Complementary shaders on; on NeoForge with the shader pack off, as Iris 1.11.7 for NeoForge 26.3 crashes
-  in its render passes with a shader pack on (with vanilla content too).
-- Not on 26.3: Mekanism, Ender IO, Botania (no 26.3 versions), so their shields stay off; ModernFix. No stress
-  scene for 26.3 yet.
+- **Release jar** on a real NeoForge 26.4.1.5 beta server and a dedicated Fabric server. The dev server also starts on
+  Minecraft 26.4 (NeoForge 26.4.0.34 beta, Fabric API 0.169.4).
+- **Mekanism** 10.8.0.89 (alpha) on NeoForge: the client scene with its shields.
+- **Compatibility** runs with Sodium, Iris, Lithium, FerriteCore and Jade: on 26.3, not on 26.4 yet.
+- Not on 26.4: Ender IO, Botania (no 26.4 versions), so their shields stay off; ModernFix. No stress scene for 26.4 yet.
 
 ## ❤️ Credits
 
@@ -128,7 +126,7 @@ The full list, with the reasons and what 1.21 changed, is in **[PORTLOG.md](PORT
   [CurseForge](https://www.curseforge.com/minecraft/mc-mods/spartan-shields) ·
   [Modrinth](https://modrinth.com/mod/spartan-shields) ·
   [source](https://github.com/ObliviousSpartan/SpartanShields). All the content, art and ideas are theirs.
-- **Port** to NeoForge and Fabric 1.21.1, 1.21.11, 26.1.2, 26.2 and 26.3 — [Vladeezyy](https://github.com/Vladeezyy).
+- **Port** to NeoForge and Fabric 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4 — [Vladeezyy](https://github.com/Vladeezyy).
 - Bugs of **this port**: [issues](../../issues). Please don't report port bugs to the original author.
 
 ### License
@@ -150,8 +148,8 @@ Please download the mod only from the official pages.
 **Поднимите щит. А потом ударьте им.**
 
 Неофициальный порт мода **[Spartan Shields](https://www.curseforge.com/minecraft/mc-mods/spartan-shields)** 3.1.1
-от **ObliviousSpartan** с Minecraft 1.20.1 (Forge) на **NeoForge и Fabric 26.3** — со всем содержимым. Это ветка 26.3; 1.21.1 — в
-[`main`](../../tree/main), 1.21.11 — в [`mc/1.21.11`](../../tree/mc/1.21.11), 26.1.2 — в [`mc/26.1.2`](../../tree/mc/26.1.2), 26.2 — в [`mc/26.2`](../../tree/mc/26.2).
+от **ObliviousSpartan** с Minecraft 1.20.1 (Forge) на **NeoForge и Fabric 26.4** — со всем содержимым. Это ветка 26.4; 1.21.1 — в
+[`main`](../../tree/main), 1.21.11 — в [`mc/1.21.11`](../../tree/mc/1.21.11), 26.1.2 — в [`mc/26.1.2`](../../tree/mc/26.1.2), 26.2 — в [`mc/26.2`](../../tree/mc/26.2), 26.3 — в [`mc/26.3`](../../tree/mc/26.3).
 
 <details>
 <summary><b>🛡️ О моде</b></summary>
@@ -197,8 +195,8 @@ Spartan Shields добавляет в Minecraft целый арсенал щит
 щитам механика — **Mekanism**, щитам спецназа из тёмной стали — **Ender IO**, щитам из манастали, террастали и
 элементиума — **Botania**. До этого их рецепт выключен, а в подсказке написано, чего не хватает. Энергетические щиты
 заряжаются как любой энергетический предмет (Mekanism, Ender IO, …) и сохраняют заряд при улучшении. Щиты
-неустановленных модов и щиты, отключённые в конфиге, не показываются в творческой вкладке и в JEI. У Mekanism, Ender IO и Botania
-нет версий под 26.3, поэтому на 26.3 их щиты выключены; щиты с питанием заряжаются от других технических модов
+неустановленных модов и щиты, отключённые в конфиге, не показываются в творческой вкладке и в JEI. У Ender IO и Botania
+нет версий под 26.4, поэтому на 26.4 их щиты выключены; у Mekanism есть (альфа под 26.4.1 для NeoForge). Щиты с питанием заряжаются от других технических модов
 (энергия NeoForge, на Fabric — Team Reborn Energy).
 
 </details>
@@ -208,14 +206,14 @@ Spartan Shields добавляет в Minecraft целый арсенал щит
 
 **NeoForge**
 
-- **NeoForge 26.3.0.95** или новее для Minecraft **26.3**.
+- **NeoForge 26.4.0.34-beta** или новее для Minecraft **26.4**.
 
 Других модов не нужно.
 
 **Fabric**
 
-- **Fabric Loader 0.19.5** или новее для Minecraft **26.3**.
-- **[Fabric API](https://modrinth.com/mod/fabric-api)** и **[Forge Config API Port](https://modrinth.com/mod/forge-config-api-port)** 21.11.1 или новее (настройки).
+- **Fabric Loader 0.20.1** или новее для Minecraft **26.4**.
+- **[Fabric API](https://modrinth.com/mod/fabric-api)** и **[Forge Config API Port](https://modrinth.com/mod/forge-config-api-port)** 26.4.4 или новее (настройки).
 
 На Fabric щиты с питанием хранят энергию **Team Reborn Energy** (энергия технических модов Fabric, входит в jar).
 
@@ -251,13 +249,14 @@ Spartan Shields добавляет в Minecraft целый арсенал щит
 <details>
 <summary><b>✅ Проверено</b></summary>
 
-- **Функционально** (22 проверки, на NeoForge 26.3.0.95 и Fabric Loader 0.19.5 с Fabric API 0.165.0): все рецепты, удар
+- **Функционально** (22 проверки, на NeoForge 26.4.1.5 beta и Fabric Loader 0.20.1 с Fabric API 0.170.1): все рецепты, удар
   щитом, три зачарования, баннеры, энергия, конфиг; башенные щиты, баннеры и световые слои выглядят как на 1.21.1.
-- **Release jar** на настоящем сервере NeoForge 26.3.0.95 и выделенном сервере Fabric; сцена на production-клиенте Fabric.
-- **Совместимость**: Sodium 0.9.3 beta, Iris 1.11.7, Lithium 0.26.2, FerriteCore 9.0.0, Jade 26.3, JEI 31.16.
-  На Fabric — с шейдерами Complementary; на NeoForge — без шейдерпака: Iris 1.11.7 для NeoForge 26.3 падает в своих проходах рендера с включённым шейдерпаком (и на ванильном контенте).
-- Нет на 26.3: Mekanism, Ender IO, Botania (версий под 26.3 нет), поэтому их щиты выключены; ModernFix. Стресс-сцены
-  для 26.3 пока не было.
+- **Release jar** на настоящем сервере NeoForge 26.4.1.5 beta и выделенном сервере Fabric. Dev-сервер запускается и на
+  Minecraft 26.4 (NeoForge 26.4.0.34 beta, Fabric API 0.169.4).
+- **Mekanism** 10.8.0.89 (альфа) на NeoForge: клиентская сцена с его щитами.
+- **Совместимость** с Sodium, Iris, Lithium, FerriteCore и Jade: прогоны были на 26.3, на 26.4 пока нет.
+- Нет на 26.4: Ender IO, Botania (версий под 26.4 нет), поэтому их щиты выключены; ModernFix. Стресс-сцены
+  для 26.4 пока не было.
 
 </details>
 
@@ -268,7 +267,7 @@ Spartan Shields добавляет в Minecraft целый арсенал щит
   [CurseForge](https://www.curseforge.com/minecraft/mc-mods/spartan-shields) ·
   [Modrinth](https://modrinth.com/mod/spartan-shields) ·
   [исходники](https://github.com/ObliviousSpartan/SpartanShields). Всё содержимое, графика и идеи принадлежат им.
-- **Порт** на NeoForge и Fabric 1.21.1, 1.21.11, 26.1.2, 26.2 и 26.3 — [Vladeezyy](https://github.com/Vladeezyy).
+- **Порт** на NeoForge и Fabric 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3 и 26.4 — [Vladeezyy](https://github.com/Vladeezyy).
 - Ошибки **этого порта**: [issues](../../issues). Пожалуйста, не сообщайте об ошибках порта автору оригинала.
 
 **Лицензия.** Порт выходит под **GNU LGPL 3.0 only** ([LICENSE](LICENSE), и GPL 3.0, на которую она ссылается,

@@ -3,7 +3,6 @@ package com.oblivioussp.spartanshields.enchantment;
 import com.oblivioussp.spartanshields.init.ModDataComponents;
 import com.oblivioussp.spartanshields.init.ModSounds;
 
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -23,7 +22,7 @@ public class PaybackEnchantment implements EnchantmentSS
 			float maxDmg = getMaxDamageCapacity(level);
 			float absorbedDmg = damage * getAbsorbedDamageRatio();
 			
-			currentDmg = Mth.clamp(currentDmg + absorbedDmg, 0.0f, maxDmg);
+			currentDmg = Math.clamp(currentDmg + absorbedDmg, 0.0f, maxDmg);
 			activeStack.set(ModDataComponents.PAYBACK_DAMAGE.get(), currentDmg);
 			
 			// Let the player know that the shield is at maximum damage capacity

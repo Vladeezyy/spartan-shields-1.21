@@ -10,8 +10,8 @@ import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
-import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 
 public class SpartanShieldsFabricClient implements ClientModInitializer
 {
@@ -20,8 +20,8 @@ public class SpartanShieldsFabricClient implements ClientModInitializer
 	{
 		// 1.21.4+: item definitions (assets/spartanshields/items) with the powered_off condition and the tower shield
 		// special renderer, instead of item properties, item colours and a BEWLR
-		ClientHelper.registerItemModelProperties(ConditionalItemModelProperties.ID_MAPPER::put);
-		ClientHelper.registerSpecialRenderers(SpecialModelRenderers.ID_MAPPER::put);
+		ClientHelper.registerItemModelProperties((id, codec) -> Registry.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, id, codec));
+		ClientHelper.registerSpecialRenderers((id, codec) -> Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, id, codec));
 		ClientHelper.registerModelLayers((layer, definition) -> ModelLayerRegistry.registerModelLayer(layer, definition::get));
 		KeyMapping.Category.register(ModKeyBinds.CATEGORY.id());
 		KeyMappingHelper.registerKeyMapping(ModKeyBinds.KEY_ALT_SHIELD_BASH);

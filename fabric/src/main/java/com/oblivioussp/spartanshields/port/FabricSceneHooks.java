@@ -44,6 +44,6 @@ public final class FabricSceneHooks
 			to = new Vec3(to.x, 0.0, to.z).normalize();
 			angle = Math.acos(to.dot(Vec3.directionFromRotation(0.0F, entity.getYHeadRot())));
 		}
-		return blocks.resolveBlockedDamage(source, amount, angle) > 0.0F;
+		return blocks.resolveBlockedDamage(source, amount, angle).isPresent();
 	}
 }

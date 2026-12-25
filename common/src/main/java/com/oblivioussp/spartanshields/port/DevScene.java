@@ -121,8 +121,8 @@ public final class DevScene
 					{
 						// NeoForge: its own pages follow the selected tab
 					}
-					// The private selectTab(CreativeModeTab), found by its signature: its name differs on a production (intermediary) client
-					var select = java.util.Arrays.stream(CreativeModeInventoryScreen.class.getDeclaredMethods()).filter(m -> m.getReturnType() == void.class && java.util.Arrays.equals(m.getParameterTypes(), new Class<?>[] { net.minecraft.world.item.CreativeModeTab.class })).findFirst().orElseThrow(NoSuchMethodException::new);
+					// By name: 26.4 has two private methods with this signature, and selectTab only finds the tabs of the open page
+					var select = CreativeModeInventoryScreen.class.getDeclaredMethod("showTab", CreativeModeTab.class);
 					select.setAccessible(true);
 					select.invoke(screen, ModCreativeTabs.TAB.get());
 				}

@@ -35,11 +35,10 @@ dependencies {
         localRuntime "maven.modrinth:jade:${compat_fabric_jade}"
     }
     // Mod Menu (opens the config screen) in the dev runs only
-    localRuntime "maven.modrinth:modmenu:21.0.0"
+    localRuntime "maven.modrinth:modmenu:22.0.0-rc.3"
 }
 
 loom {
-    accessWidenerPath = file('src/main/resources/spartanshields.accesswidener')
     runs {
         client {
             client()

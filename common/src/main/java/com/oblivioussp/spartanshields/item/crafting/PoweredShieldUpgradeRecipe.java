@@ -10,7 +10,6 @@ import com.oblivioussp.spartanshields.init.ModDataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -70,7 +69,7 @@ public class PoweredShieldUpgradeRecipe extends ShapedRecipe
 		
 		// Clamp the stored FE to the maximum storable energy and store it
 		// (more for edge-cases; in case a recipe is changed that adds more energy tablets)
-		feToTransfer = Mth.clamp(feToTransfer, 0, maxFE);
+		feToTransfer = Math.clamp(feToTransfer, 0, maxFE);
 		resultStack.set(ModDataComponents.ENERGY.get(), feToTransfer);
 		
 		return resultStack;

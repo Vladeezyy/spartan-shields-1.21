@@ -47,7 +47,10 @@ configurations {
 }
 
 dependencies {
-    // Mekanism and Ender IO have no 1.21.11 version: their shields stay off (as without those mods on 1.21.1)
+    // Mekanism turns its shields on (-Pwith_mods); Ender IO has no 26.4 version, so its shields stay off
+    if (project.hasProperty('with_mods')) {
+        localRuntime "maven.modrinth:mekanism:${mekanism_version}"
+    }
     if (project.hasProperty('with_compat')) {
         localRuntime "maven.modrinth:sodium:${compat_sodium}"
         localRuntime "maven.modrinth:iris:${compat_iris}"

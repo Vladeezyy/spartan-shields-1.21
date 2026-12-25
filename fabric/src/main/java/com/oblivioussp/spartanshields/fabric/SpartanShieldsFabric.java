@@ -11,8 +11,9 @@ import com.oblivioussp.spartanshields.item.IItemPoweredFE;
 import com.oblivioussp.spartanshields.network.ShieldBashPacket;
 import com.oblivioussp.spartanshields.platform.Registrar;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -21,7 +22,6 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
-import net.neoforged.fml.config.ModConfig;
 import team.reborn.energy.api.EnergyStorage;
 
 public class SpartanShieldsFabric implements ModInitializer
@@ -36,7 +36,8 @@ public class SpartanShieldsFabric implements ModInitializer
 		// Forge Config API Port loads a common config right in register(): the listeners come first
 		ModConfigEvents.loading(ModSpartanShields.ID).register(config -> Config.onConfigChanged(config.getFileName(), config.getSpec()));
 		ModConfigEvents.reloading(ModSpartanShields.ID).register(config -> Config.onConfigChanged(config.getFileName(), config.getSpec()));
-		ConfigRegistry.INSTANCE.register(ModSpartanShields.ID, ModConfig.Type.COMMON, Config.CONFIG_SPEC);
+		// 26.4: COMMON is LOCAL; the file keeps its name
+		ConfigRegistry.INSTANCE.register(ModSpartanShields.ID, ModConfig.Type.LOCAL, Config.CONFIG_SPEC, ModSpartanShields.ID + "-common.toml");
 		Config.apply();
 
 		PayloadTypeRegistry.serverboundPlay().register(ShieldBashPacket.TYPE, ShieldBashPacket.STREAM_CODEC);

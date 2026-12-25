@@ -8,7 +8,7 @@ import com.oblivioussp.spartanshields.crafting.condition.TypeDisabledCondition;
 
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
 
 /** spartanshields:type_disabled as a Fabric resource condition (the recipes carry it in "fabric:load_conditions"). */
@@ -24,7 +24,7 @@ public record TypeDisabledResourceCondition(TypeDisabledCondition condition) imp
 	}
 
 	@Override
-	public boolean test(@Nullable RegistryOps.RegistryInfoLookup registryInfo)
+	public boolean test(@Nullable HolderGetter.Provider registries)
 	{
 		return condition.test();
 	}
